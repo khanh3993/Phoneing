@@ -38,7 +38,7 @@ const Featured = () => {
 
   const Tile = ({ item, className, imgClass }) => (
     <div className={`bg-black rounded relative overflow-hidden text-white ${className}`}>
-      <Link to={`/allProducts/${item.id}`}>
+      <Link to={`/san-pham/${item.id}`}>
         <img
           loading="lazy"
           src={item.imageSrc}
@@ -51,7 +51,7 @@ const Featured = () => {
           {item.title}
         </h2>
         <p className="text-sm line-clamp-2">{item.details}</p>
-        <Link to={`/allProducts/${item.id}`} className="pointer-events-auto">
+        <Link to={`/san-pham/${item.id}`} className="pointer-events-auto">
           <ShopNow />
         </Link>
       </div>

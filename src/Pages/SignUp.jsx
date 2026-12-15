@@ -188,7 +188,7 @@ const SignUp = () => {
         <p className="text-gray-600 mx-auto">
           {i18n.t("signUpPage.haveAccount")}{" "}
           <Link
-            to="/login"
+            to="/dang-nhap"
             className="ml-2 text-gray font-medium hover:underline"
           >
             {i18n.t("signUpPage.login")}

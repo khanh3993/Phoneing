@@ -92,7 +92,7 @@ const FlashSaleItem = ({ item }) => {
             {i18n.t("new")}
           </div>
         )}
-        <Link to={{ pathname: `/allProducts/${item.id}` }} key={item.id}>
+        <Link to={{ pathname: `/san-pham/${item.id}` }} key={item.id}>
           <img
             loading="lazy"
             src={item.imageSrc}

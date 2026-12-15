@@ -175,7 +175,7 @@ const Checkout = () => {
 
       setCartItems([]);
       localStorage.setItem("cartItems", "[]");
-      navigate(`/order-success/${id}`, { replace: true });
+      navigate(`/dat-hang-thanh-cong/${id}`, { replace: true });
     } catch (e) {
       console.error(e);
       setSubmitError("Không đặt được hàng, vui lòng thử lại. " + (e.code || ""));
@@ -187,7 +187,7 @@ const Checkout = () => {
     return (
       <div className="mt-48 mb-24 text-center flex flex-col gap-6 items-center">
         <h1 className="text-3xl">Giỏ hàng trống</h1>
-        <Link to="/allProducts" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">
+        <Link to="/san-pham" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">
           Tiếp tục mua sắm
         </Link>
       </div>
@@ -199,7 +199,7 @@ const Checkout = () => {
       <ActiveLastBreadcrumb path="Trang chủ/Thanh toán" />
       {needLogin && (
         <div className="bg-yellow-50 border border-yellow-300 rounded p-4 text-sm">
-          Bạn cần <Link to="/login" className="underline font-semibold">đăng nhập</Link> để đặt hàng.
+          Bạn cần <Link to="/dang-nhap" className="underline font-semibold">đăng nhập</Link> để đặt hàng.
         </div>
       )}
       {!isFirebaseConfigured && (

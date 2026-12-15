@@ -60,7 +60,7 @@ const Orders = () => {
       <div className="mt-48 mb-24 text-center flex flex-col gap-4 items-center">
         <h1 className="text-2xl">Đơn hàng của tôi</h1>
         <p className="text-gray-500">Vui lòng đăng nhập để xem đơn hàng.</p>
-        <Link to="/login" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Đăng nhập</Link>
+        <Link to="/dang-nhap" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Đăng nhập</Link>
       </div>
     );
   }
@@ -73,7 +73,7 @@ const Orders = () => {
       {orders?.length === 0 && (
         <div className="text-center py-16 text-gray-500 flex flex-col gap-4 items-center">
           Bạn chưa có đơn hàng nào.
-          <Link to="/allProducts" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Mua sắm ngay</Link>
+          <Link to="/san-pham" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Mua sắm ngay</Link>
         </div>
       )}
       {orders?.map((o) => (
@@ -87,7 +87,7 @@ const Orders = () => {
             {o.items.map((i) => (
               <div key={i.id} className="flex items-center gap-3 text-sm">
                 <img src={i.imageSrc} alt="" className="h-12 w-12 object-contain bg-zinc-100 rounded" />
-                <Link to={`/allProducts/${i.id}`} className="flex-1 hover:underline">{i.title} <span className="text-gray-500">× {i.quantity}</span></Link>
+                <Link to={`/san-pham/${i.id}`} className="flex-1 hover:underline">{i.title} <span className="text-gray-500">× {i.quantity}</span></Link>
                 <span>{formatPrice(i.price * i.quantity)}</span>
               </div>
             ))}

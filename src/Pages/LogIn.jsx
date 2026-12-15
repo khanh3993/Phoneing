@@ -28,7 +28,7 @@ const LogIn = () => {
       setError("");
       setOpen(true);
       setTimeout(() => {
-        window.location.href = "/account";
+        window.location.href = "/tai-khoan";
       }, 2000);
       // Clear input fields
       setEmail("");

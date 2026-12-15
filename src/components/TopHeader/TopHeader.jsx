@@ -11,7 +11,7 @@ const TopHeader = () => {
           <h1 className="text-[11px] md:text-sm">
             {i18n.t("topHeader")}
           </h1>
-          <Link to="/allProducts">
+          <Link to="/san-pham">
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="text-sm md:text-base font-semibold underline whitespace-nowrap"

@@ -5,7 +5,7 @@ import { useCompare, MAX_COMPARE } from "../../../context/CompareContext";
 const CompareBar = () => {
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
   const { pathname } = useLocation();
-  if (compareItems.length === 0 || pathname === "/compare") return null;
+  if (compareItems.length === 0 || pathname === "/so-sanh") return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-300 shadow-lg px-4 py-3 flex items-center gap-4 flex-wrap">
@@ -23,7 +23,7 @@ const CompareBar = () => {
       </div>
       <button onClick={clearCompare} className="text-xs underline text-gray-600">Xóa</button>
       <Link
-        to="/compare"
+        to="/so-sanh"
         className={`px-6 py-2 rounded text-sm text-white ${
           compareItems.length < 2 ? "bg-gray-400 pointer-events-none" : "bg-red-600 hover:bg-red-500"
         }`}

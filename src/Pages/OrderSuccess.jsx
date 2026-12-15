@@ -32,8 +32,8 @@ const OrderSuccess = () => {
         </div>
       )}
       <div className="flex gap-4 flex-wrap justify-center">
-        <Link to="/orders" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Xem đơn hàng của tôi</Link>
-        <Link to="/allProducts" className="border border-gray-400 px-8 py-3 rounded hover:bg-gray-100">Tiếp tục mua sắm</Link>
+        <Link to="/don-hang" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">Xem đơn hàng của tôi</Link>
+        <Link to="/san-pham" className="border border-gray-400 px-8 py-3 rounded hover:bg-gray-100">Tiếp tục mua sắm</Link>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ const CheckoutCartItem = ({ item }) => {
     <div className=" flex flex-row justify-between items-center ">
       <div className="flex items-center gap-6 ">
         <div className="flex ">
-          <Link to={{ pathname: `/allProducts/${item.title}` }} key={item.id}>
+          <Link to={{ pathname: `/san-pham/${item.id}` }} key={item.id}>
             <img
               loading="lazy"
               src={item.imageSrc}

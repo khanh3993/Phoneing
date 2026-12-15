@@ -65,7 +65,7 @@ const Cart = () => {
             <p className="text-xl">{formatPrice(total)}</p>
           </div>
           <div className="mx-10">
-            <Link to="/checkout">
+            <Link to="/thanh-toan">
               <RedButton name={i18n.t("redButtons.processToCheckout")} />
             </Link>
           </div>

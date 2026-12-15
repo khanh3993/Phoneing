@@ -27,7 +27,7 @@ const About = () => {
             </p>
           </div>
           <svg
-            className="md:flex hidden"
+            className="lg:flex hidden shrink-0 max-w-[45vw] h-auto"
             width="705"
             height="609"
             viewBox="0 0 705 609"

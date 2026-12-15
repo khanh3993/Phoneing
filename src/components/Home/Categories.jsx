@@ -36,7 +36,7 @@ const FALLBACK = (
 
 const Category = ({ name, count }) => (
   <Link
-    to={`/allProducts?category=${encodeURIComponent(name)}`}
+    to={`/san-pham?category=${encodeURIComponent(name)}`}
     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     className="w-full flex gap-4 items-center justify-center flex-col bg-white py-8 rounded-lg border border-gray-300 transition duration-300 hover:bg-red-50 hover:shadow-xl hover:-translate-y-2"
   >

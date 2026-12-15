@@ -41,7 +41,7 @@ const Compare = () => {
         <p className="text-gray-500">
           Chưa có sản phẩm nào. Bấm “So sánh” trên thẻ sản phẩm để thêm tối đa 3 sản phẩm cùng loại.
         </p>
-        <Link to="/allProducts" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">
+        <Link to="/san-pham" className="bg-red-600 text-white px-8 py-3 rounded hover:bg-red-500">
           Xem sản phẩm
         </Link>
       </div>
@@ -63,7 +63,7 @@ const Compare = () => {
               <th className="w-40 p-3 text-left"></th>
               {items.map((it) => (
                 <th key={it.id} className="p-3 align-top text-center border-l border-gray-200">
-                  <Link to={`/allProducts/${it.id}`} className="flex flex-col items-center gap-2">
+                  <Link to={`/san-pham/${it.id}`} className="flex flex-col items-center gap-2">
                     <img src={it.imageSrc} alt={it.title} className="h-32 object-contain" />
                     <span className="font-semibold">{it.title}</span>
                   </Link>

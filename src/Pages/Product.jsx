@@ -9,6 +9,7 @@ import { useProducts } from "../context/ProductsContext";
 import { useCompare } from "../context/CompareContext";
 import { formatPrice, originalPrice } from "../data/format";
 import { Link, useParams } from "react-router-dom";
+import { setMeta } from "../components/common/components/Seo";
 import { motion, AnimatePresence } from "framer-motion";
 import NotFound from "./NotFound";
 
@@ -40,14 +41,31 @@ const Product = () => {
       setQuantity(selectedProduct.quantity);
       setSelectedColor(selectedProduct.colors?.[0] || "");
       setTab("specs");
-      document.title = `${selectedProduct.title} | Phoneing`;
-      let meta = document.querySelector('meta[name="description"]');
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.name = "description";
-        document.head.appendChild(meta);
-      }
-      meta.content = selectedProduct.details;
+      const price = Math.round(
+        selectedProduct.price * (1 - (selectedProduct.discount || 0) / 100)
+      );
+      setMeta({
+        title: selectedProduct.title,
+        description: `${selectedProduct.details || ""} Bảo hành ${selectedProduct.warranty?.months ?? 12} tháng, giá từ ${price.toLocaleString("vi-VN")}₫.`.trim(),
+        image: selectedProduct.imageSrc,
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: selectedProduct.title,
+          brand: { "@type": "Brand", name: selectedProduct.brand },
+          image: window.location.origin + selectedProduct.imageSrc,
+          description: selectedProduct.details,
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "VND",
+            price,
+            availability:
+              selectedProduct.stock === 0
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/InStock",
+          },
+        },
+      });
     }
   }, [selectedProduct?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -89,10 +107,10 @@ const Product = () => {
         <ActiveLastBreadcrumb
           path={`Trang chủ/${selectedProduct.type}/${selectedProduct.title}`}
         />
-        <div className="flex flex-col md:flex-row gap-16">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
           <motion.div
             role="button"
-            className="relative flex items-center justify-center bg-zinc-100 w-full rounded p-8 md:h-[500px] md:w-[500px] shrink-0"
+            className="relative flex items-center justify-center bg-zinc-100 w-full rounded p-8 lg:h-[500px] lg:w-[500px] shrink-0"
             onClick={() => setIsImageFullScreen(true)}
           >
             <img
@@ -102,7 +120,7 @@ const Product = () => {
             />
           </motion.div>
 
-          <div className="flex gap-5 flex-col flex-1">
+          <div className="flex gap-5 flex-col flex-1 min-w-0">
             <div className="flex gap-4 flex-col">
               <span className="text-sm text-gray-500">{selectedProduct.brand}</span>
               <h1 className="text-xl md:text-2xl font-bold">{selectedProduct.title}</h1>
@@ -163,7 +181,7 @@ const Product = () => {
               {quantity === 0 ? (
                 <RedButton name="Mua ngay" disabled={true} />
               ) : (
-                <Link to="/checkout">
+                <Link to="/thanh-toan">
                   <RedButton name="Mua ngay" />
                 </Link>
               )}

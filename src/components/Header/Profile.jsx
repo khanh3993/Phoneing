@@ -37,7 +37,7 @@ const Profile = () => {
 
   return (
     <div className="flex justify-between md:justify-around items-center md:gap-4 md:ml-4 ">
-      <Link to="/wishlist">
+      <Link to="/yeu-thich">
         <IconButton
           size="small"
           aria-controls={open ? "account-menu" : undefined}
@@ -67,7 +67,7 @@ const Profile = () => {
           </svg>
         </IconButton>
       </Link>
-      <Link to="/cart">
+      <Link to="/gio-hang">
         <IconButton
           size="small"
           aria-controls={open ? "account-menu" : undefined}
@@ -169,7 +169,7 @@ const Profile = () => {
         transformOrigin={{ horizontal: "right", vertical: "top" }}
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
       >
-        <Link to="/account">
+        <Link to="/tai-khoan">
           <MenuItem sx={{ display: "flex", gap: "16px" }} onClick={handleClose}>
             <svg
               width="32"
@@ -196,7 +196,7 @@ const Profile = () => {
             {i18n.t("headerIcons.1")}
           </MenuItem>
         </Link>
-        <Link to="/orders">
+        <Link to="/don-hang">
           <MenuItem sx={{ display: "flex", gap: "16px" }} onClick={handleClose}>
             <svg
               width="24"
