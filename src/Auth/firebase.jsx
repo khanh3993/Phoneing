@@ -3,7 +3,7 @@
 /* eslint-disable react/prop-types */
 import { createContext, useState, useEffect } from "react";
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 // Cấu hình đọc từ file .env (xem .env.example). Khóa web của Firebase không
@@ -43,6 +43,10 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState("");
   const [loading, setLoading] = useState(true);
+  // Vai trò lấy từ users/{uid}.role ("admin" hoặc "customer"). Chỉ dùng để
+  // ẩn/hiện giao diện; quyền thật được kiểm soát bởi firestore.rules.
+  const [role, setRole] = useState(null);
+  const [roleLoading, setRoleLoading] = useState(false);
 
   useEffect(() => {
     if (!auth) {
@@ -58,8 +62,26 @@ export const AuthProvider = ({ children }) => {
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    if (!currentUser || !firestore) {
+      setRole(null);
+      return;
+    }
+    let cancelled = false;
+    setRoleLoading(true);
+    getDoc(doc(firestore, "users", currentUser.uid))
+      .then((snap) => !cancelled && setRole(snap.exists() ? snap.data().role || "customer" : "customer"))
+      .catch(() => !cancelled && setRole("customer"))
+      .finally(() => !cancelled && setRoleLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUser]);
+
   return (
-    <AuthContext.Provider value={{ currentUser, setCurrentUser }}>
+    <AuthContext.Provider
+      value={{ currentUser, setCurrentUser, role, roleLoading, isAdmin: role === "admin" }}
+    >
       {!loading && children}
     </AuthContext.Provider>
   );
