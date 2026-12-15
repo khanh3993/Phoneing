@@ -11,6 +11,7 @@ import {
   sendEmailVerification,
   GoogleAuthProvider,
 } from "firebase/auth";
+import { isEmail, passwordError, authErrorMessage } from "../data/validators";
 import i18n from "../components/common/components/LangConfig";
 
 const SignUp = () => {
@@ -22,11 +23,19 @@ const SignUp = () => {
 
   const handleSignUp = async (e) => {
     e.preventDefault();
+    const cleanEmail = email.trim();
+    const problem = !isEmail(cleanEmail) ? "Email không hợp lệ." : passwordError(password);
+    if (problem) {
+      setSuccess("");
+      setError(problem);
+      setOpen(true);
+      return;
+    }
     try {
       // Attempt to create a new user account
       const userCredential = await createUserWithEmailAndPassword(
         auth,
-        email,
+        cleanEmail,
         password
       );
 
@@ -34,7 +43,7 @@ const SignUp = () => {
       try {
         await setDoc(
           doc(firestore, "users", userCredential.user.uid),
-          { email, role: "customer" },
+          { email: cleanEmail, role: "customer" },
           { merge: true }
         );
       } catch (e) {
@@ -44,16 +53,12 @@ const SignUp = () => {
       // Send email verification
       await sendEmailVerification(userCredential.user);
 
-      setSuccess("Account created successfully! Verification email sent.");
+      setError("");
+      setSuccess("Tạo tài khoản thành công! Đã gửi email xác thực, vui lòng kiểm tra hộp thư.");
       setOpen(true);
     } catch (error) {
-      // Handle specific errors
-      if (error.code === "auth/email-already-in-use") {
-        setSuccess("");
-        setError("The email address is already in use.");
-      } else {
-        setError(error.message); // Handle other errors generically
-      }
+      setSuccess("");
+      setError(authErrorMessage(error.code));
       setOpen(true);
     }
   };
@@ -63,10 +68,10 @@ const SignUp = () => {
     try {
       // Sign up with Google
       await signInWithPopup(auth, provider);
-      setSuccess("Signed up with Google successfully!");
+      setSuccess("Đăng ký bằng Google thành công!");
       setOpen(true);
     } catch (error) {
-      setError(error.message);
+      setError(authErrorMessage(error.code));
       setOpen(true);
     }
   };
@@ -88,6 +93,8 @@ const SignUp = () => {
             variant="standard"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            type="email"
+            inputProps={{ maxLength: 120 }}
             required
           />
           <TextField
@@ -96,6 +103,8 @@ const SignUp = () => {
             variant="standard"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            helperText="Tối thiểu 8 ký tự, gồm chữ và số"
+            inputProps={{ maxLength: 64, autoComplete: "new-password" }}
             required
           />
           <Button

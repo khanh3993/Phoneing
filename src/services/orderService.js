@@ -42,6 +42,8 @@ export const validateCoupon = async (rawCode, subtotal) => {
     return { ok: false, reason: "Mã giảm giá không tồn tại hoặc đã hết hạn." };
   if (coupon.expiresAt?.toMillis && coupon.expiresAt.toMillis() < Date.now())
     return { ok: false, reason: "Mã giảm giá đã hết hạn." };
+  if (coupon.maxUses > 0 && (coupon.usedCount || 0) >= coupon.maxUses)
+    return { ok: false, reason: "Mã giảm giá đã hết lượt sử dụng." };
   if (subtotal < (coupon.minOrder || 0))
     return {
       ok: false,

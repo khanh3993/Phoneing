@@ -69,9 +69,11 @@ export const listAllOrders = async () => {
 const RESERVED = ["confirmed", "shipping", "completed"]; // trạng thái đã trừ kho
 
 // Cập nhật trạng thái; tự trừ kho khi xác nhận và hoàn kho khi hủy đơn đã xác nhận.
+// Trả về { patch, missing }: missing = sản phẩm chưa có trên Firestore nên không trừ/hoàn kho được.
 export const updateOrderStatus = async (order, newStatus) => {
   const db = need();
   const batch = writeBatch(db);
+  const missing = [];
   const wasReserved = RESERVED.includes(order.status);
   const willReserve = RESERVED.includes(newStatus);
   if (wasReserved !== willReserve) {
@@ -79,14 +81,21 @@ export const updateOrderStatus = async (order, newStatus) => {
     for (const item of order.items) {
       const ref = doc(db, "products", item.id);
       if ((await getDoc(ref)).exists()) batch.update(ref, { stock: increment(delta * item.quantity) });
+      else missing.push(item.title || item.id);
     }
+  }
+  // Tính một lượt dùng mã giảm giá khi đơn được xác nhận lần đầu
+  // (khách không có quyền ghi collection coupons nên admin cập nhật ở bước này)
+  if (order.status === "pending" && newStatus === "confirmed" && order.coupon) {
+    const cref = doc(db, "coupons", order.coupon);
+    if ((await getDoc(cref)).exists()) batch.update(cref, { usedCount: increment(1) });
   }
   const patch = { status: newStatus };
   // Đơn COD hoàn thành = đã thu tiền
   if (newStatus === "completed" && order.paymentMethod === "cod") patch.paymentStatus = "paid";
   batch.update(doc(db, "orders", order.id), patch);
   await batch.commit();
-  return patch;
+  return { patch, missing };
 };
 export const setOrderPaid = (id, paid) =>
   setDoc(doc(need(), "orders", id), { paymentStatus: paid ? "paid" : "unpaid" }, { merge: true });

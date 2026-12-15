@@ -9,6 +9,7 @@ import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
 } from "firebase/auth";
+import { isEmail, authErrorMessage } from "../data/validators.js";
 import i18n from "../components/common/components/LangConfig.jsx";
 
 const LogIn = () => {
@@ -20,11 +21,17 @@ const LogIn = () => {
 
   const handleLogIn = async (e) => {
     e.preventDefault();
+    if (!isEmail(email) || !password) {
+      setMessage("");
+      setError("Vui lòng nhập email hợp lệ và mật khẩu.");
+      setOpen(true);
+      return;
+    }
     try {
       // Attempt to sign in with email and password
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email.trim(), password);
       // Update message state on successful login
-      setMessage("Login successful!");
+      setMessage("Đăng nhập thành công!");
       setError("");
       setOpen(true);
       setTimeout(() => {
@@ -35,19 +42,28 @@ const LogIn = () => {
       setPassword("");
     } catch (error) {
       // Handle login errors
-      setError(error.message);
+      setMessage("");
+      setError(authErrorMessage(error.code));
       setOpen(true);
     }
   };
 
   const handleForgotPassword = async () => {
+    if (!isEmail(email)) {
+      setMessage("");
+      setError("Nhập email hợp lệ vào ô Email trước khi đặt lại mật khẩu.");
+      setOpen(true);
+      return;
+    }
     try {
       // Send password reset email
-      await sendPasswordResetEmail(auth, email);
-      setMessage("Password reset email sent. Check your inbox.");
+      await sendPasswordResetEmail(auth, email.trim());
+      setError("");
+      setMessage("Nếu email tồn tại, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.");
       setOpen(true);
     } catch (error) {
-      setError(error.message);
+      setMessage("");
+      setError(authErrorMessage(error.code));
       setOpen(true);
     }
   };

@@ -6,6 +6,7 @@ import { auth, firestore } from "../Auth/firebase";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 
 import { useState, useEffect } from "react";
+import { cleanText, isEmail } from "../data/validators";
 import i18n from "../components/common/components/LangConfig";
 
 const Account = () => {
@@ -45,17 +46,29 @@ const Account = () => {
   }, []);
 
   const handleSaveChanges = async () => {
+    if (!isEmail(email)) {
+      setMessage("");
+      setError("Email không hợp lệ.");
+      setOpen(true);
+      return;
+    }
     try {
       // Update user account data in Firestore
       await setDoc(
         doc(firestore, "users", auth.currentUser.uid),
-        { firstName, lastName, email, address },
+        {
+          firstName: cleanText(firstName, 40),
+          lastName: cleanText(lastName, 40),
+          email: email.trim(),
+          address: cleanText(address, 200),
+        },
         { merge: true }
       );
       setMessage(i18n.t("accountPage.setMassage"));
       setOpen(true);
     } catch (error) {
-      setError(error.message);
+      setMessage("");
+      setError("Không lưu được thông tin, vui lòng thử lại.");
       setOpen(true);
     }
   };

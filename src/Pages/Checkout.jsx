@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useCart } from "../context/CartContext";
+import { useProducts } from "../context/ProductsContext";
 import { AuthContext, auth, firestore, isFirebaseConfigured } from "../Auth/firebase";
 import ActiveLastBreadcrumb from "../components/common/components/Link";
 import { formatPrice } from "../data/format";
@@ -53,6 +54,7 @@ const validate = (f, method, card) => {
 const Checkout = () => {
   const { cartItems, setCartItems } = useCart();
   const { currentUser } = useContext(AuthContext) || {};
+  const { products, reload } = useProducts();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -103,6 +105,16 @@ const Checkout = () => {
     }
   }, [subtotal]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Làm mới tồn kho khi vào trang thanh toán, rồi đối chiếu với giỏ hàng.
+  useEffect(() => { reload?.(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const stockIssues = cartItems
+    .map((i) => {
+      const p = products.find((x) => x.id === i.id);
+      if (!p || typeof p.stock !== "number") return null;
+      return i.quantity > p.stock ? { title: i.title, stock: p.stock, quantity: i.quantity } : null;
+    })
+    .filter(Boolean);
+
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const applyCoupon = async () => {
@@ -124,6 +136,8 @@ const Checkout = () => {
     if (Object.keys(errs).length) return;
     if (cartItems.length === 0) return setSubmitError("Giỏ hàng đang trống.");
     if (needLogin) return setSubmitError("Vui lòng đăng nhập để đặt hàng.");
+    if (stockIssues.length)
+      return setSubmitError("Một số sản phẩm không đủ hàng, vui lòng giảm số lượng trong giỏ.");
 
     setSubmitting(true);
     try {
@@ -300,6 +314,11 @@ const Checkout = () => {
               <span>Tổng cộng</span><span className="text-red-500">{formatPrice(total)}</span>
             </div>
           </div>
+          {stockIssues.map((x) => (
+            <p key={x.title} className="text-sm text-red-500">
+              {x.title}: chỉ còn {x.stock} sản phẩm (giỏ đang có {x.quantity}).
+            </p>
+          ))}
           {submitError && <p className="text-sm text-red-500">{submitError}</p>}
           <button type="submit" disabled={submitting || needLogin}
             className="bg-red-600 text-white py-3 rounded hover:bg-red-500 disabled:bg-gray-300 disabled:cursor-not-allowed">
