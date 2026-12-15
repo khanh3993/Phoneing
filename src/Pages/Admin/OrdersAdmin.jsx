@@ -36,9 +36,16 @@ const OrdersAdmin = () => {
   const change = async (o, status) => {
     if (status === "cancelled" && !window.confirm("Hủy đơn hàng này?")) return;
     try {
-      await updateOrderStatus(o, status);
+      const { missing } = await updateOrderStatus(o, status);
       reload(); // tồn kho có thể đã thay đổi
-      setMsg({ type: "ok", text: `Đơn ${shortOrderCode(o.id)} → ${ORDER_STATUS[status]}` });
+      setMsg(
+        missing.length
+          ? {
+              type: "error",
+              text: `Đơn ${shortOrderCode(o.id)} → ${ORDER_STATUS[status]}, nhưng KHÔNG cập nhật được tồn kho của: ${missing.join(", ")} (sản phẩm chưa có trên Firestore). Vào Sản phẩm → "Nạp dữ liệu mẫu" hoặc tạo sản phẩm đó rồi chỉnh tồn kho thủ công.`,
+            }
+          : { type: "ok", text: `Đơn ${shortOrderCode(o.id)} → ${ORDER_STATUS[status]}` }
+      );
       await load();
     } catch (e) {
       setMsg({ type: "error", text: `${e.message} ${e.code || ""}` });

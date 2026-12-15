@@ -21,7 +21,7 @@ const Timeline = ({ status }) => {
         <li key={s} className="flex items-center flex-1 last:flex-none">
           <span className={`flex items-center gap-2 ${i <= current ? "text-red-600 font-semibold" : "text-gray-400"}`}>
             <span className={`h-5 w-5 rounded-full border-2 flex items-center justify-center text-[10px] ${i <= current ? "bg-red-600 border-red-600 text-white" : "border-gray-300"}`}>
-              {i < current ? "✓" : i + 1}
+              {i < current || (i === current && i === STATUS_FLOW.length - 1) ? "✓" : i + 1}
             </span>
             <span className="hidden sm:inline">{ORDER_STATUS[s]}</span>
           </span>

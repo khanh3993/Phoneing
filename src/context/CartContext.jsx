@@ -45,6 +45,8 @@ export const CartProvider = ({ children }) => {
   };
 
   const handleIncrease = (item) => {
+    // Không cho tăng quá tồn kho (nếu biết tồn kho)
+    if (typeof item.stock === "number" && item.quantity >= item.stock) return;
     if (item.quantity >= 0) {
       if (item.quantity === 0) {
         addToCart(item);
