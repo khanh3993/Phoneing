@@ -5,9 +5,7 @@ import {
 import { auth } from "../../Auth/firebase";
 // import { useState } from "react";
 import { Container, Grid, Typography, Snackbar, Alert } from "@mui/material";
-import QrCode from "./QrCode.png";
-import GooglePlay from "./GooglePlay.png";
-import AppStore from "./AppStore.png";
+import { STORE } from "../../data/store";
 import i18n from "../common/components/LangConfig";
 import { Link } from "react-router-dom";
 const Footer = () => {
@@ -66,7 +64,7 @@ const Footer = () => {
             className="justify-center items-stretch md:justify-between md:leading-5"
           >
             <Typography className="font-bold" variant="h6" gutterBottom>
-              Exclusive
+              {STORE.name}
             </Typography>
             <Typography className="font-medium" gutterBottom>
               {i18n.t("footer.subscribe")}
@@ -121,9 +119,13 @@ const Footer = () => {
             <Typography variant="h6" gutterBottom>
               {i18n.t("footer.support")}
             </Typography>
-            <Typography gutterBottom>{i18n.t("footer.address")}</Typography>
-            <Typography variant="body2">exclusive@gmail.com</Typography>
-            <Typography variant="body2">+88015-88888-9999</Typography>
+            <Typography gutterBottom>{STORE.address}</Typography>
+            <Typography variant="body2">
+              <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
+            </Typography>
+            <Typography variant="body2">
+              <a href={STORE.phoneLink}>{STORE.phone}</a>
+            </Typography>
           </Grid>
 
           {/* Account */}
@@ -206,12 +208,12 @@ const Footer = () => {
               </li>
 
               <li>
-                <Link onClick={scrollToTop} to="about" sx={{ color: "white" }}>
+                <Link onClick={scrollToTop} to="/about" sx={{ color: "white" }}>
                   {i18n.t("footer.usage")}
                 </Link>
               </li>
               <li>
-                <Link onClick={scrollToTop} to="about" sx={{ color: "white" }}>
+                <Link onClick={scrollToTop} to="/about" sx={{ color: "white" }}>
                   {i18n.t("footer.FAQ")}
                 </Link>
               </li>
@@ -241,18 +243,6 @@ const Footer = () => {
             <Typography variant="body2" gutterBottom className="text-gray-500 ">
               {i18n.t("footer.save")}
             </Typography>
-            <div className="flex flex-row gap-2 my-4">
-              <img src={QrCode} alt="Qr Code" />
-              <div>
-                <Link onClick={scrollToTop} to="/">
-                  <img src={GooglePlay} alt="Google Play" />
-                </Link>
-                <Link onClick={scrollToTop} to="/">
-                  <img src={AppStore} alt="App Store" />
-                </Link>
-              </div>
-            </div>
-
             {/* Social Icons */}
             <div className="mt-4 flex items-center gap-2">
               <Link onClick={scrollToTop} to="/" className="mr-4">

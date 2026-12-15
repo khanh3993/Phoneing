@@ -1,6 +1,7 @@
 import ActiveLastBreadcrumb from "../components/common/components/Link";
 import RedButton from "../components/common/components/RedButton";
 import i18n from "../components/common/components/LangConfig";
+import { STORE } from "../data/store";
 const Contact = () => {
   return (
     <div className="flex flex-col mx-4 xl:ml-36 mt-48 gap-20">
@@ -34,7 +35,7 @@ const Contact = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm">{i18n.t("contactPage.available")}</p>
               <p className="text-sm">
-                {i18n.t("contactPage.phone")}: +8801611112222
+                {i18n.t("contactPage.phone")}: {STORE.phone}
               </p>
             </div>
           </div>
@@ -66,11 +67,9 @@ const Contact = () => {
               <p className="text-sm">{i18n.t("contactPage.fillForm")}</p>
 
               <p className="text-sm">
-                {i18n.t("contactPage.emails")}: customer@exclusive.com
+                {i18n.t("contactPage.emails")}: {STORE.email}
               </p>
-              <p className="text-sm">
-                {i18n.t("contactPage.emails")}: support@exclusive.com
-              </p>
+              <p className="text-sm">Địa chỉ: {STORE.address}</p>
             </div>
           </div>
         </div>

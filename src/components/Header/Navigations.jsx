@@ -27,7 +27,7 @@ const Navigations = () => {
   // Map routes to their corresponding labels
   const routes = [
     { path: "/", label: i18n.t("home") },
-    { path: "/allProducts", label: i18n.t("allProducts.redTitle") },
+    { path: "/allProducts", label: "Sản Phẩm" },
     { path: "/compare", label: "So sánh" },
     { path: "/contact", label: i18n.t("contact") },
     { path: "/about", label: i18n.t("about") },
