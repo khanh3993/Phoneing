@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { TextField, Button, Snackbar } from "@mui/material";
 import { Alert } from "@mui/material";
 import SignImg from "./SignImg.png";
-import { auth } from "../Auth/firebase";
+import { auth, firestore } from "../Auth/firebase";
+import { doc, setDoc } from "firebase/firestore";
 import {
   createUserWithEmailAndPassword,
   signInWithPopup,
@@ -28,6 +29,17 @@ const SignUp = () => {
         email,
         password
       );
+
+      // Tạo hồ sơ người dùng (role mặc định: customer)
+      try {
+        await setDoc(
+          doc(firestore, "users", userCredential.user.uid),
+          { email, role: "customer" },
+          { merge: true }
+        );
+      } catch (e) {
+        console.error("Không tạo được hồ sơ người dùng:", e);
+      }
 
       // Send email verification
       await sendEmailVerification(userCredential.user);

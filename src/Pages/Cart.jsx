@@ -50,29 +50,20 @@ const Cart = () => {
         <WhiteButton name={i18n.t("whiteButtons.updateCart")} />
       </div>
       <div className="flex items-center mt-4 md:flex-row gap-8 flex-col justify-between ">
-        <div className="flex items-center md:justify-between justify-center mt-4 gap-2 ">
-          <input
-            type="text"
-            placeholder={i18n.t("checkOut.couponCode")}
-            className="border border-gray-900 rounded-md p-3 w-[160px] lg:w-[260px] text-sm md:text-base"
-          />
-          <RedButton name={i18n.t("redButtons.applyCoupon")} />
-        </div>
+        <p className="text-sm text-gray-500">
+          Mã giảm giá và phí vận chuyển được tính ở bước thanh toán.
+        </p>
 
         <div className="flex justify-between flex-col gap-6  border py-8 px-6 md:w-[470px]">
           <p className="text-xl font-semibold">{i18n.t("cart.cartTotal")}</p>
           <div className="flex justify-between mt-4 border-b">
-            <p className="text-xl">{i18n.t("cart.total")}:</p>
+            <p className="text-xl">{i18n.t("cart.subtotal")}:</p>
             <p className="text-xl">{formatPrice(subtotal)}</p>
           </div>
           <div className="flex justify-between mt-4 border-b">
-            <p className="text-xl">{i18n.t("cart.subtotal")}:</p>
+            <p className="text-xl">{i18n.t("cart.total")}:</p>
             <p className="text-xl">{formatPrice(total)}</p>
           </div>
-          <div className="flex justify-between mt-4 border-b">
-            <p className="text-xl">{i18n.t("cart.shipping")}:</p>
-            <p className="text-xl">{i18n.t("cart.free")}</p>
-          </div>{" "}
           <div className="mx-10">
             <Link to="/checkout">
               <RedButton name={i18n.t("redButtons.processToCheckout")} />
