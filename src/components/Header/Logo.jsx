@@ -1,23 +1,20 @@
-import { Link } from "@mui/material";
-import logoImage from "../../assets/Logo-removebg-preview.png";
+import { Link } from "react-router-dom";
+import logo from "../../assets/phoneing-logo.svg";
+import { STORE } from "../../data/store";
 
 const Logo = () => {
   return (
-    <div className="items-center justify-center gap-4 hidden min-[1300px]:flex">
-      <Link href="/">
-        {/* Thay thế toàn bộ thẻ <svg> bằng thẻ <img> của bạn */}
-        <div className="w-40 h-[50px] bg-white p-1 flex items-center justify-center rounded-lg shadow-sm cursor-pointer hover:scale-125 transition-transform overflow-hidden">
-            <img 
-              src={logoImage} 
-              alt="GearRig Logo" 
-              className="w-full h-full object-contain scale-125" 
-            />
-        </div>
-      </Link>
-      
-      {/* Nếu trong ảnh logo của bạn đã có sẵn chữ GearRig rồi thì bạn có thể xóa luôn dòng <h1> bên dưới đi cho đỡ lặp chữ */}
-      <h1 className="font-inter font-bold text-2xl ">GearRig</h1>
-    </div>
+    <Link
+      to="/"
+      aria-label={`${STORE.name} - Trang chủ`}
+      className="flex items-center gap-2 shrink-0"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <img src={logo} alt={`Logo ${STORE.name}`} className="h-9 w-9 md:h-10 md:w-10" />
+      <span className="hidden sm:inline font-inter font-bold text-xl md:text-2xl tracking-tight">
+        Phone<span className="text-red-500">ing</span>
+      </span>
+    </Link>
   );
 };
 

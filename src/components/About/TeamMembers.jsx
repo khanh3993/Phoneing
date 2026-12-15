@@ -4,45 +4,13 @@ import { Box } from "@mui/material";
 import Person1 from "./Person1.png";
 import Person2 from "./Person2.png";
 import PaginationIndicator from "../common/components/PaginationIndicator";
-import i18n from "../common/components/LangConfig";
+import { TEAM } from "../../data/store";
 
-const teamMembersData = [
-  {
-    name: i18n.t("aboutPage.name1"),
-    role: i18n.t("aboutPage.job3"),
-    image: Person1,
-  },
-  {
-    name: i18n.t("aboutPage.name2"),
-    role: i18n.t("aboutPage.job1"),
-    image: Person2,
-  },
-  {
-    name: i18n.t("aboutPage.name4"),
-    role: i18n.t("aboutPage.job2"),
-    image: Person1,
-  },
-  {
-    name: i18n.t("aboutPage.name3"),
-    role: i18n.t("aboutPage.job3"),
-    image: Person2,
-  },
-  {
-    name: i18n.t("aboutPage.name2"),
-    role: i18n.t("aboutPage.job1"),
-    image: Person1,
-  },
-  {
-    name: i18n.t("aboutPage.name1"),
-    role: i18n.t("aboutPage.job4"),
-    image: Person2,
-  },
-  {
-    name: i18n.t("aboutPage.name3"),
-    role: i18n.t("aboutPage.job2"),
-    image: Person1,
-  },
-];
+const teamMembersData = TEAM.map((m, i) => ({
+  name: m.name,
+  role: m.role,
+  image: i % 2 === 0 ? Person1 : Person2,
+}));
 
 const TeamMember = ({ name, role, image }) => {
   return (
