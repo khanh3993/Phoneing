@@ -27,19 +27,19 @@ const Navigations = () => {
   // Map routes to their corresponding labels
   const routes = [
     { path: "/", label: i18n.t("home") },
-    { path: "/allProducts", label: "Sản Phẩm" },
-    { path: "/compare", label: "So sánh" },
-    { path: "/contact", label: i18n.t("contact") },
-    { path: "/about", label: i18n.t("about") },
+    { path: "/san-pham", label: "Sản Phẩm" },
+    { path: "/so-sanh", label: "So sánh" },
+    { path: "/lien-he", label: i18n.t("contact") },
+    { path: "/gioi-thieu", label: i18n.t("about") },
     ...(currentUser
       ? [
-          { path: "/orders", label: "Đơn hàng" },
+          { path: "/don-hang", label: "Đơn hàng" },
           ...(isAdmin ? [{ path: "/admin", label: "Quản trị" }] : []),
-          { path: "/account", label: i18n.t("account") },
+          { path: "/tai-khoan", label: i18n.t("account") },
         ]
       : [
-          { path: "/login", label: i18n.t("loginPage.login") },
-          { path: "/signup", label: i18n.t("signUp") },
+          { path: "/dang-nhap", label: i18n.t("loginPage.login") },
+          { path: "/dang-ky", label: i18n.t("signUp") },
         ]),
   ];
 

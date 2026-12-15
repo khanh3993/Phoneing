@@ -143,7 +143,7 @@ const Footer = () => {
               <li>
                 <Link
                   onClick={scrollToTop}
-                  to="/account"
+                  to="/tai-khoan"
                   sx={{ color: "white" }}
                 >
                   {i18n.t("footer.myAccount")}
@@ -152,21 +152,21 @@ const Footer = () => {
               <li>
                 <Link
                   onClick={scrollToTop}
-                  to="/signup"
+                  to="/dang-ky"
                   sx={{ color: "white" }}
                 >
                   {i18n.t("footer.sign")}
                 </Link>
               </li>
               <li>
-                <Link onClick={scrollToTop} to="/cart" sx={{ color: "white" }}>
+                <Link onClick={scrollToTop} to="/gio-hang" sx={{ color: "white" }}>
                   {i18n.t("footer.cart")}
                 </Link>
               </li>
               <li>
                 <Link
                   onClick={scrollToTop}
-                  to="/wishlist"
+                  to="/yeu-thich"
                   sx={{ color: "white" }}
                 >
                   {i18n.t("footer.wishlist")}
@@ -175,7 +175,7 @@ const Footer = () => {
               <li>
                 <Link
                   onClick={scrollToTop}
-                  to="/category"
+                  to="/danh-muc"
                   sx={{ color: "white" }}
                 >
                   {i18n.t("footer.shop")}
@@ -197,30 +197,30 @@ const Footer = () => {
             </Typography>
             <ul className="list-none p-0">
               <li>
-                <Link to="/allProducts" sx={{ color: "white" }}>
+                <Link to="/san-pham" sx={{ color: "white" }}>
                   {i18n.t("allProducts.redTitle")}
                 </Link>
               </li>
               <li>
-                <Link to="/category" sx={{ color: "white" }}>
+                <Link to="/danh-muc" sx={{ color: "white" }}>
                   {i18n.t("category.redTitle")}
                 </Link>
               </li>
 
               <li>
-                <Link onClick={scrollToTop} to="/about" sx={{ color: "white" }}>
+                <Link onClick={scrollToTop} to="/gioi-thieu" sx={{ color: "white" }}>
                   {i18n.t("footer.usage")}
                 </Link>
               </li>
               <li>
-                <Link onClick={scrollToTop} to="/about" sx={{ color: "white" }}>
+                <Link onClick={scrollToTop} to="/gioi-thieu" sx={{ color: "white" }}>
                   {i18n.t("footer.FAQ")}
                 </Link>
               </li>
               <li>
                 <Link
                   onClick={scrollToTop}
-                  to="/contact"
+                  to="/lien-he"
                   sx={{ color: "white" }}
                 >
                   {i18n.t("footer.Contact")}

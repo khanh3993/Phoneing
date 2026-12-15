@@ -83,7 +83,7 @@ const Account = () => {
           <ul>
             <li className="px-4 py-2">
               <Link
-                to="/account"
+                to="/tai-khoan"
                 className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform  focus:text-red-600"
               >
                 {i18n.t("accountPage.myProfile")}
@@ -91,7 +91,7 @@ const Account = () => {
             </li>
             <li className="px-4 py-2">
               <Link
-                to="/account"
+                to="/tai-khoan"
                 className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform  focus:text-red-600"
               >
                 {i18n.t("accountPage.addressBook")}
@@ -99,7 +99,7 @@ const Account = () => {
             </li>
             <li className="px-4 py-2">
               <Link
-                to="/account"
+                to="/tai-khoan"
                 className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform  focus:text-red-600"
               >
                 {i18n.t("accountPage.myPaymentOptions")}
@@ -107,14 +107,14 @@ const Account = () => {
             </li>
           </ul>
           <h1 className="text-black text-sm md:text-base  font-medium">
-            <Link to="/orders" className="hover:underline underline-offset-8">
+            <Link to="/don-hang" className="hover:underline underline-offset-8">
               {i18n.t("accountPage.myOrders")}
             </Link>
           </h1>
           <ul>
             <li className="px-4 py-2">
               <Link
-                to="/account"
+                to="/tai-khoan"
                 className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform  focus:text-red-600"
               >
                 {i18n.t("accountPage.myReturns")}
@@ -122,7 +122,7 @@ const Account = () => {
             </li>
             <li className="px-4 py-2">
               <Link
-                to="/account"
+                to="/tai-khoan"
                 className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform  focus:text-red-600"
               >
                 {i18n.t("accountPage.myCancelations")}
@@ -131,7 +131,7 @@ const Account = () => {
           </ul>
           <h1 className="text-black text-sm md:text-base  font-medium">
             <Link
-              to="/wishlist"
+              to="/yeu-thich"
               className="hover:underline hover:underline-offset-8 ease-in-out duration-300 transform "
             >
               {i18n.t("accountPage.myWishlist")}

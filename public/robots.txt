@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /gio-hang
+Disallow: /thanh-toan
+Disallow: /don-hang
+Disallow: /tai-khoan
+Disallow: /dang-nhap
+Disallow: /dang-ky
+
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

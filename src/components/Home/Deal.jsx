@@ -60,7 +60,7 @@ const Deal = () => {
           </div>
         </div>
         <Link
-          to={{ pathname: `/allProducts/${dealItem.id}` }}
+          to={{ pathname: `/san-pham/${dealItem.id}` }}
           key={dealItem.id}
         >
           <button className="bg-green   mb-8 py-4 px-12 rounded  ease-in-out  duration-300 transform hover:scale-105 hover:-translate-y-1">
@@ -70,7 +70,7 @@ const Deal = () => {
       </div>
       <div className="mt-4">
         <Link
-          to={{ pathname: `/allProducts/${dealItem.id}` }}
+          to={{ pathname: `/san-pham/${dealItem.id}` }}
           key={dealItem.id}
         >
           <img

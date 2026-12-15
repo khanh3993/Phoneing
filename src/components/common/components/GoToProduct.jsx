@@ -11,7 +11,7 @@ const GoToProduct = ({ item }) => {
   return (
     <Link
       to={{
-        pathname: `/allProducts/${item.title}`,
+        pathname: `/san-pham/${item.id}`,
         state: { product: item },
       }}
       // onClick={() => handleProductClick(item)}

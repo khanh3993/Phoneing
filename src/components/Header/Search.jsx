@@ -74,8 +74,8 @@ const SearchAppBar = () => {
           <Link
             to={
               products.find((p) => p.title === searchText)
-                ? `/allProducts/${products.find((p) => p.title === searchText).id}`
-                : `/allProducts?q=${encodeURIComponent(searchText)}`
+                ? `/san-pham/${products.find((p) => p.title === searchText).id}`
+                : `/san-pham?q=${encodeURIComponent(searchText)}`
             }
           >
             <CiSearch className="w-5 h-auto md:w-8 md:h-8" />

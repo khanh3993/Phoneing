@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { setMeta } from "../../components/common/components/Seo";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { AuthContext, isFirebaseConfigured } from "../../Auth/firebase";
 
@@ -23,6 +24,9 @@ const Notice = ({ title, children }) => (
 // Chặn truy cập: chỉ tài khoản có users/{uid}.role == "admin".
 // (Đây chỉ là lớp giao diện — quyền ghi thật nằm ở firestore.rules.)
 const AdminLayout = () => {
+  useEffect(() => {
+    setMeta({ title: "Quản trị", description: "Trang quản trị Phoneing", noindex: true });
+  }, []);
   const { currentUser, isAdmin, roleLoading, role } = useContext(AuthContext) || {};
 
   if (!isFirebaseConfigured)
@@ -30,7 +34,7 @@ const AdminLayout = () => {
   if (!currentUser)
     return (
       <Notice title="Trang quản trị">
-        Vui lòng <Link to="/login" className="underline">đăng nhập</Link> bằng tài khoản admin.
+        Vui lòng <Link to="/dang-nhap" className="underline">đăng nhập</Link> bằng tài khoản admin.
       </Notice>
     );
   if (roleLoading || role === null) return <p className="mt-40 text-center text-gray-500">Đang kiểm tra quyền...</p>;
