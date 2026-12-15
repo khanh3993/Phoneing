@@ -22,7 +22,7 @@ const Navigations = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { currentUser } = useContext(AuthContext); // Get current user from AuthContext
+  const { currentUser, isAdmin } = useContext(AuthContext); // Get current user from AuthContext
 
   // Map routes to their corresponding labels
   const routes = [
@@ -34,6 +34,7 @@ const Navigations = () => {
     ...(currentUser
       ? [
           { path: "/orders", label: "Đơn hàng" },
+          ...(isAdmin ? [{ path: "/admin", label: "Quản trị" }] : []),
           { path: "/account", label: i18n.t("account") },
         ]
       : [

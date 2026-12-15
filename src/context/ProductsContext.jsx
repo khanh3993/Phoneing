@@ -1,32 +1,36 @@
 import PropTypes from "prop-types";
-import { createContext, useContext, useEffect, useState } from "react";
-import { PRODUCTS } from "../data/products";
-import { fetchProducts } from "../services/productService";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { CATEGORIES, PRODUCTS } from "../data/products";
+import { fetchCategories, fetchProducts } from "../services/productService";
 
-const ProductsContext = createContext({ products: PRODUCTS, loading: false });
+const ProductsContext = createContext({
+  products: PRODUCTS,
+  categories: CATEGORIES,
+  loading: false,
+  reload: () => {},
+});
 
 export const useProducts = () => useContext(ProductsContext);
 
 export const ProductsProvider = ({ children }) => {
   // Hiển thị ngay dữ liệu mẫu, sau đó thay bằng dữ liệu Firestore nếu có
   const [products, setProducts] = useState(PRODUCTS);
+  const [categories, setCategories] = useState(CATEGORIES);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchProducts().then((list) => {
-      if (!cancelled) {
-        setProducts(list);
-        setLoading(false);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
+  const reload = useCallback(async () => {
+    const [list, cats] = await Promise.all([fetchProducts(), fetchCategories()]);
+    setProducts(list);
+    setCategories(cats);
+    setLoading(false);
   }, []);
 
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
   return (
-    <ProductsContext.Provider value={{ products, loading }}>
+    <ProductsContext.Provider value={{ products, categories, loading, reload }}>
       {children}
     </ProductsContext.Provider>
   );
