@@ -4,7 +4,8 @@ import Home from "./Pages/Home";
 import Wishlist from "./Pages/Wishlist";
 import Cart from "./Pages/Cart";
 import Checkout from "./Pages/Checkout";
-import Payment from "./Pages/Payment";
+import OrderSuccess from "./Pages/OrderSuccess";
+import Orders from "./Pages/Orders";
 import Contact from "./Pages/Contact";
 import Account from "./Pages/Account";
 import About from "./Pages/About";
@@ -30,7 +31,8 @@ const routes = [
       { path: "wishlist", element: Wishlist },
       { path: "cart", element: Cart },
       { path: "checkout", element: Checkout },
-      { path: "payment", element: Payment },
+      { path: "orders", element: Orders },
+      { path: "order-success/:id", element: OrderSuccess },
       { path: "allProducts", element: AllProducts },
       { path: "category", element: Category },
       { path: "compare", element: Compare },

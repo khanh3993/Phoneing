@@ -47,12 +47,11 @@ const Account = () => {
   const handleSaveChanges = async () => {
     try {
       // Update user account data in Firestore
-      await setDoc(doc(firestore, "users", auth.currentUser.uid), {
-        firstName,
-        lastName,
-        email,
-        address,
-      });
+      await setDoc(
+        doc(firestore, "users", auth.currentUser.uid),
+        { firstName, lastName, email, address },
+        { merge: true }
+      );
       setMessage(i18n.t("accountPage.setMassage"));
       setOpen(true);
     } catch (error) {
@@ -108,7 +107,9 @@ const Account = () => {
             </li>
           </ul>
           <h1 className="text-black text-sm md:text-base  font-medium">
-            {i18n.t("accountPage.myOrders")}
+            <Link to="/orders" className="hover:underline underline-offset-8">
+              {i18n.t("accountPage.myOrders")}
+            </Link>
           </h1>
           <ul>
             <li className="px-4 py-2">

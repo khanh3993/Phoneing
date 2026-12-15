@@ -32,7 +32,10 @@ const Navigations = () => {
     { path: "/contact", label: i18n.t("contact") },
     { path: "/about", label: i18n.t("about") },
     ...(currentUser
-      ? [{ path: "/account", label: i18n.t("account") }]
+      ? [
+          { path: "/orders", label: "Đơn hàng" },
+          { path: "/account", label: i18n.t("account") },
+        ]
       : [
           { path: "/login", label: i18n.t("loginPage.login") },
           { path: "/signup", label: i18n.t("signUp") },
