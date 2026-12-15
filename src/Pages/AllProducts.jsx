@@ -3,7 +3,6 @@ import { Grid, Typography } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 import FlashSaleItem from "../components/common/components/FlashSaleItem";
 import { useProducts } from "../context/ProductsContext";
-import { CATEGORIES } from "../data/products";
 
 const PRICE_RANGES = [
   { key: "all", label: "Tất cả mức giá", min: 0, max: Infinity },
@@ -38,7 +37,7 @@ const Select = ({ label, value, onChange, children }) => (
 );
 
 const AllProducts = () => {
-  const { products } = useProducts();
+  const { products, categories: CATEGORIES } = useProducts();
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get("q") || "");
   const [category, setCategory] = useState(params.get("category") || "all");
