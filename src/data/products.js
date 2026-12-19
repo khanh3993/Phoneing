@@ -3,7 +3,33 @@
 // hãy đối chiếu lại với thông tin chính thức trước khi dùng thật.
 // Cùng dữ liệu này được nạp lên Firestore bằng `npm run seed`.
 
-export const CATEGORIES = ["Điện thoại", "Tai nghe", "Loa", "Phụ kiện"];
+export const MAIN_CATEGORIES = ["Điện thoại", "Tai nghe", "Loa"];
+
+export const ACCESSORY_GROUP_NAME = "Phụ kiện di động";
+
+export const MOBILE_ACCESSORIES = [
+  { key: "powerbank", name: "Sạc dự phòng" },
+  { key: "charger-cable", name: "Sạc và cáp" },
+  { key: "case", name: "Ốp lưng" },
+  { key: "screen-protector", name: "Miếng dán bảo vệ" },
+  { key: "mobile-utility", name: "Tiện ích di động" },
+  { key: "camera-lens", name: "Ống kính quay chụp", badge: "Mới" },
+  {
+    key: "mini-fan",
+    name: "Quạt mini/Quạt cầm tay",
+    shortLabel: "Quạt mini/Quạt ...",
+    badge: "Hot",
+  },
+];
+
+export const ACCESSORY_CATEGORIES = MOBILE_ACCESSORIES.map((item) => item.name);
+
+export const CATEGORIES = [...MAIN_CATEGORIES, ...ACCESSORY_CATEGORIES];
+
+export const isAccessoryType = (type) =>
+  type === "Phụ kiện" ||
+  type === ACCESSORY_GROUP_NAME ||
+  ACCESSORY_CATEGORIES.includes(type);
 
 const IMG = {
   phone: "/assets/phone.png",
@@ -426,7 +452,7 @@ export const PRODUCTS = [
     id: "sac-nhanh-anker-65w",
     title: "Sạc nhanh Anker Nano 65W (GaN)",
     brand: "Anker",
-    type: "Phụ kiện",
+    type: "Sạc và cáp",
     price: 790000,
     discount: 10,
     stars: 5,
@@ -448,7 +474,7 @@ export const PRODUCTS = [
     id: "pin-du-phong-20000",
     title: "Pin dự phòng Xiaomi 20000mAh 33W",
     brand: "Xiaomi",
-    type: "Phụ kiện",
+    type: "Sạc dự phòng",
     price: 690000,
     discount: "",
     stars: 4,
@@ -471,7 +497,7 @@ export const PRODUCTS = [
     id: "cap-usb-c-100w",
     title: "Cáp sạc USB-C to USB-C 100W 2m",
     brand: "Ugreen",
-    type: "Phụ kiện",
+    type: "Sạc và cáp",
     price: 190000,
     discount: "",
     stars: 4,
@@ -493,13 +519,13 @@ export const PRODUCTS = [
     id: "op-lung-iphone-15-pro-max",
     title: "Ốp lưng MagSafe iPhone 15 Pro Max",
     brand: "Spigen",
-    type: "Phụ kiện",
+    type: "Ốp lưng",
     price: 590000,
     discount: 5,
     stars: 4,
     rates: 29,
     imageSrc: IMG.gamepad,
-    colors: ["Đen", "Xanh"],
+    colors: ["Đen", "Xanh", "Tím"],
     details:
       "Ốp chống sốc, hỗ trợ sạc không dây MagSafe và có viền bảo vệ camera.",
     specs: {
@@ -509,5 +535,94 @@ export const PRODUCTS = [
       "Sạc không dây": "Hỗ trợ MagSafe",
     },
     warranty: WARRANTY_ACC(6),
+  },
+  {
+    ...base,
+    id: "kinh-cuong-luc-mipow-kingbull",
+    title: "Kính cường lực Mipow Kingbull chống nhìn trộm",
+    brand: "Mipow",
+    type: "Miếng dán bảo vệ",
+    price: 350000,
+    discount: 12,
+    stars: 5,
+    rates: 44,
+    imageSrc: IMG.phone,
+    colors: ["Trong suốt", "Đen viền"],
+    details:
+      "Kính cường lực độ cứng 9H bảo vệ màn hình tối đa, hạn chế bám vân tay và kèm khung tự dán.",
+    specs: {
+      "Độ cứng": "9H chuẩn kim cương",
+      "Tính năng": "Chống trầy xước, hạn chế vân tay",
+      "Độ mỏng": "0.25 mm",
+      "Tương thích": "iPhone 15 / 16 Pro Max",
+    },
+    warranty: WARRANTY_ACC(1),
+  },
+  {
+    ...base,
+    id: "gia-do-dien-thoai-nhom-ugreen",
+    title: "Giá đỡ điện thoại hợp kim nhôm xoay 360° Ugreen",
+    brand: "Ugreen",
+    type: "Tiện ích di động",
+    price: 290000,
+    discount: "",
+    stars: 5,
+    rates: 38,
+    imageSrc: IMG.gamepad,
+    colors: ["Xám không gian", "Bạc"],
+    details:
+      "Giá đỡ để bàn gập gọn tiện lợi, trục xoay 360 độ chắc chắn với đệm silicon chống trượt.",
+    specs: {
+      "Chất liệu": "Hợp kim nhôm + đệm Silicon",
+      "Góc xoay": "Đế xoay 360°, gập 180°",
+      "Kích thước hỗ trợ": "Điện thoại 4.7 – 7.2 inch",
+      "Trọng lượng": "195 g",
+    },
+    warranty: WARRANTY_ACC(12),
+  },
+  {
+    ...base,
+    id: "ong-kinh-tele-apexel-18x",
+    title: "Ống kính Tele 18x quay chụp điện thoại Apexel kèm ngàm kẹp",
+    brand: "Apexel",
+    type: "Ống kính quay chụp",
+    price: 890000,
+    discount: 15,
+    stars: 4,
+    rates: 21,
+    imageSrc: IMG.gamepad,
+    colors: ["Đen"],
+    details:
+      "Ống kính tele zoom quang 18x phủ chống lóa đa lớp, phù hợp quay concert, du lịch và chụp chân dung từ xa.",
+    specs: {
+      "Độ phóng đại": "18x Optical Zoom",
+      "Thấu kính": "Kính quang học phủ Multi-Coated",
+      "Ngàm gắn": "Kẹp đa năng cho mọi smartphone",
+      "Phụ kiện kèm theo": "Ngàm kẹp, nắp che bụi, túi đựng",
+    },
+    warranty: WARRANTY_ACC(6),
+  },
+  {
+    ...base,
+    id: "quat-mini-cam-tay-jisulife-pro1",
+    title: "Quạt mini cầm tay tốc độ cao Jisulife Handheld Fan Life9",
+    brand: "Jisulife",
+    type: "Quạt mini/Quạt cầm tay",
+    price: 450000,
+    discount: 10,
+    stars: 5,
+    rates: 86,
+    imageSrc: IMG.speakers,
+    colors: ["Kem", "Đen", "Hồng"],
+    details:
+      "Quạt cầm tay động cơ không chổi than siêu mát, pin 5000mAh dùng liên tục đến 18 giờ, sạc USB-C.",
+    specs: {
+      "Dung lượng pin": "5000 mAh",
+      "Cấp độ gió": "5 mức gió mạnh",
+      "Thời gian sử dụng": "3.5 – 18 giờ",
+      "Cổng sạc": "USB-C (sạc đầy ~3 giờ)",
+      "Trọng lượng": "160 g",
+    },
+    warranty: WARRANTY_ACC(12),
   },
 ];

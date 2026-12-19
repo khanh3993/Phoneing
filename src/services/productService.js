@@ -26,16 +26,18 @@ export const fetchProducts = async () => {
   }
 };
 
-// Danh mục: Firestore "categories" (sắp theo order), mặc định dùng CATEGORIES
+// Danh mục: Firestore "categories" (sắp theo order), luôn gộp đủ các danh mục Phụ kiện di động
 export const fetchCategories = async () => {
   if (!firestore) return CATEGORIES;
   try {
     const snapshot = await getDocs(collection(firestore, "categories"));
     if (snapshot.empty) return CATEGORIES;
-    return snapshot.docs
+    const fromDb = snapshot.docs
       .map((d) => d.data())
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .map((c) => c.name);
+      .map((c) => c.name)
+      .filter((name) => name && name !== "Phụ kiện");
+    return [...new Set([...fromDb, ...CATEGORIES])];
   } catch (error) {
     console.error("Không tải được danh mục:", error);
     return CATEGORIES;

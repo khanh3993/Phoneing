@@ -53,7 +53,9 @@ const Product = () => {
           "@type": "Product",
           name: selectedProduct.title,
           brand: { "@type": "Brand", name: selectedProduct.brand },
-          image: window.location.origin + selectedProduct.imageSrc,
+          image: selectedProduct.imageSrc?.startsWith("http")
+            ? selectedProduct.imageSrc
+            : window.location.origin + selectedProduct.imageSrc,
           description: selectedProduct.details,
           offers: {
             "@type": "Offer",

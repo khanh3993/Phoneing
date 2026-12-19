@@ -14,49 +14,49 @@ const Row1 = () => {
       <div className=" text-gray-700 w-64 flex-shrink-0 hidden xl:block">
         <nav className="py-6">
           <ul>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i&brand=Apple">
                 {i18n.t("homeSections.row1.col1.0")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.1")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i&brand=Samsung">
+                {i18n.t("homeSections.row1.col1.1")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.2")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i&brand=Xiaomi">
+                {i18n.t("homeSections.row1.col1.2")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.3")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i&brand=OPPO">
+                {i18n.t("homeSections.row1.col1.3")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.4")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=Tai%20nghe">
+                {i18n.t("homeSections.row1.col1.4")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.5")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=Loa">
+                {i18n.t("homeSections.row1.col1.5")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.6")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=S%E1%BA%A1c%20v%C3%A0%20c%C3%A1p">
+                {i18n.t("homeSections.row1.col1.6")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.7")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=S%E1%BA%A1c%20d%E1%BB%B1%20ph%C3%B2ng">
+                {i18n.t("homeSections.row1.col1.7")}
               </Link>
             </li>
-            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8   ease-in-out  duration-300 transform hover:translate-x-4">
-              <Link to="/san-pham">
-                {i18n.t("homeSections.row1.col1.8")}{" "}
+            <li className="px-4 py-2 cursor-pointer hover:underline hover:underline-offset-8 ease-in-out duration-300 transform hover:translate-x-4">
+              <Link to="/san-pham?category=Ph%E1%BB%A5%20ki%E1%BB%87n%20di%20%C4%91%E1%BB%99ng">
+                {i18n.t("homeSections.row1.col1.8")}
               </Link>
             </li>
           </ul>

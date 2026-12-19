@@ -2,7 +2,10 @@ import RedTitle from "../common/components/RedTitle";
 import i18n from "../common/components/LangConfig";
 import { Link } from "react-router-dom";
 import { Grid } from "@mui/material";
+import PropTypes from "prop-types";
 import { useProducts } from "../../context/ProductsContext";
+import { ACCESSORY_CATEGORIES, ACCESSORY_GROUP_NAME, isAccessoryType } from "../../data/products";
+import MobileAccessories from "./MobileAccessories";
 
 const ICONS = {
   "Điện thoại": (
@@ -58,28 +61,42 @@ const Category = ({ name, count }) => (
   </Link>
 );
 
+Category.propTypes = {
+  name: PropTypes.string.isRequired,
+  count: PropTypes.number.isRequired,
+};
+
 const Categories = () => {
   const { products, categories } = useProducts();
-  const names = (categories?.length ? categories.map((c) => c.name || c) : [])
-    .filter(Boolean);
+  const mainNames = (categories?.length ? categories.map((c) => c.name || c) : [])
+    .filter((name) => Boolean(name) && name !== "Phụ kiện" && !ACCESSORY_CATEGORIES.includes(name));
+  const accessoryCount = products.filter((p) => isAccessoryType(p.type)).length;
+
   return (
-    <div className="px-4 py-12 ">
-      <RedTitle title={i18n.t("category.redTitle")} />
-      <div className="flex gap-20 flex-col md:flex-row mb-8">
-        <h2 className="text-xl md:text-3xl font-semibold ">
-          {i18n.t("category.title")}
-        </h2>
-      </div>
-      <Grid container spacing={2} justifyContent="center" alignItems="stretch">
-        {names.map((name) => (
-          <Grid item key={name} xs={6} sm={4} md={3}>
-            <Category
-              name={name}
-              count={products.filter((p) => p.type === name).length}
-            />
+    <div className="px-4 py-12 flex flex-col gap-10">
+      <div>
+        <RedTitle title={i18n.t("category.redTitle")} />
+        <div className="flex gap-20 flex-col md:flex-row mb-8">
+          <h2 className="text-xl md:text-3xl font-semibold ">
+            {i18n.t("category.title")}
+          </h2>
+        </div>
+        <Grid container spacing={2} justifyContent="center" alignItems="stretch">
+          {mainNames.map((name) => (
+            <Grid item key={name} xs={6} sm={4} md={3}>
+              <Category
+                name={name}
+                count={products.filter((p) => p.type === name).length}
+              />
+            </Grid>
+          ))}
+          <Grid item xs={6} sm={4} md={3}>
+            <Category name={ACCESSORY_GROUP_NAME} count={accessoryCount} />
           </Grid>
-        ))}
-      </Grid>
+        </Grid>
+      </div>
+
+      <MobileAccessories />
     </div>
   );
 };

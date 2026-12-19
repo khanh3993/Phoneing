@@ -35,6 +35,20 @@ export const saveProduct = async (id, data) => {
   await setDoc(doc(db, "products", finalId), data, { merge: true });
   return finalId;
 };
+export const saveProductsBatch = async (products) => {
+  const db = need();
+  const batch = writeBatch(db);
+  for (const item of products) {
+    const { id, galleryImages, externalId, ...data } = item;
+    void galleryImages;
+    void externalId;
+    const finalId = id || slugify(data.title);
+    if (finalId) {
+      batch.set(doc(db, "products", finalId), data, { merge: true });
+    }
+  }
+  await batch.commit();
+};
 export const deleteProduct = (id) => deleteDoc(doc(need(), "products", id));
 
 // ---------- Danh mục ----------

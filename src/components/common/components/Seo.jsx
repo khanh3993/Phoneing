@@ -42,7 +42,11 @@ export function setMeta({ title, description, image, noindex, jsonLd }) {
   metaByProp("og:site_name").setAttribute("content", SITE);
   metaByProp("og:locale").setAttribute("content", "vi_VN");
   if (description) metaByProp("og:description").setAttribute("content", description);
-  if (image) metaByProp("og:image").setAttribute("content", window.location.origin + image);
+  if (image)
+    metaByProp("og:image").setAttribute(
+      "content",
+      image.startsWith("http") ? image : window.location.origin + image
+    );
   const old = document.getElementById("ld-json");
   if (old) old.remove();
   if (jsonLd) {
